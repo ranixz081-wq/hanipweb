@@ -1,0 +1,965 @@
+/* 1. Palet kalem (60-30-10) & token desain */
+:root {
+  --color-primary: #1B4965;
+  --color-primary-hover: #14364B;
+  --color-primary-soft: #EAF2F8;
+  --color-primary-border: #B9D1E3;
+
+  --color-teal: #1F6E65;
+  --color-teal-dark: #16524B;
+  --color-teal-soft: #E8F5F3;
+  --color-teal-border: #A8D8D2;
+
+  --color-amber: #B45309;
+  --color-amber-text: #8C3F05;
+  --color-amber-soft: #FEF7E8;
+  --color-amber-border: #F2CF91;
+
+  --color-green: #2D6A4F;
+  --color-green-soft: #ECF6EF;
+  --color-green-border: #B3DBC0;
+
+  --color-danger: #C1121F;
+  --color-danger-text: #9E0F19;
+  --color-danger-soft: #FDF0F1;
+  --color-danger-border: #F0BFC3;
+
+  --color-bg: #EEF3F7;
+  --color-surface: #FFFFFF;
+  --color-text: #1F2933;
+  --color-muted: #4B5563;
+  --color-border: #D5E0E8;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 10px rgba(27, 73, 101, 0.07);
+  --shadow-md: 0 8px 22px rgba(27, 73, 101, 0.13);
+}
+
+/* 2. Reset & dasar keterbacaan */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: linear-gradient(180deg, #E7F0F6 0%, var(--color-bg) 320px, #F4F7FA 100%);
+  min-height: 100vh;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 3. Header & dropdown */
+.site-header {
+  padding: 0.75rem 1rem;
+  background-color: var(--color-primary);
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.brand {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.nav-list > li > a,
+.nav-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.nav-list > li > a:hover,
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn[aria-expanded="true"] {
+  background-color: rgba(255, 255, 255, 0.26);
+}
+
+.caret {
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.nav-dropdown-btn[aria-expanded="true"] .caret {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  list-style: none;
+  margin: 0.45rem 0 0;
+  padding: 0.4rem;
+  min-width: 220px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  z-index: 20;
+}
+
+.dropdown-menu[hidden] {
+  display: none;
+}
+
+.dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover:not(:disabled) {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.dropdown-item:disabled {
+  color: var(--color-muted);
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.tag {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.tag-active {
+  background-color: var(--color-teal-soft);
+  color: var(--color-teal-dark);
+}
+
+.tag-soon {
+  background-color: #E5E7EB;
+  color: #374151;
+}
+
+/* 4. Kontainer & tipografi */
+main {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h1,
+.banner-card h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* 5. Banner Carousel versi ramping */
+.banner-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.banner-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.banner-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+
+.banner-card {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.15rem 1.25rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+.banner-card:hover {
+  filter: brightness(1.06);
+}
+
+.banner-hipertensi {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #245B7A 100%);
+}
+
+.banner-video {
+  background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-dark) 100%);
+}
+
+.banner-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.banner-card p {
+  max-width: 56ch;
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.banner-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: #FFFFFF;
+  border-radius: 999px;
+}
+
+.banner-video .banner-cta {
+  color: var(--color-teal-dark);
+}
+
+.banner-visual svg {
+  width: 54px;
+  height: 54px;
+  display: block;
+}
+
+.banner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.banner-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.banner-arrow:hover {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.banner-dots {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.banner-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  background-color: #C3D0DC;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.banner-dot.is-active {
+  background-color: var(--color-primary);
+  transform: scale(1.2);
+}
+
+.banner-counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+/* 6. Materi Edukasi — Slide Deck dengan Aksen Warna Kalem */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.topic-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-muted);
+}
+
+.btn-link {
+  min-height: 40px;
+  padding: 0.2rem 0;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.slide-deck {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.slide-deck[hidden],
+.all-slides-view[hidden] {
+  display: none;
+}
+
+.slide-progress {
+  width: 100%;
+  height: 6px;
+  background-color: #E2EBF2;
+}
+
+.slide-progress-fill {
+  height: 100%;
+  width: 20%;
+  background-color: var(--color-primary);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Stepper tombol loncat cepat */
+.slide-stepper {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.step-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.35rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background-color: #F1F5F9;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.step-pill:hover {
+  background-color: #E4ECF3;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 0.75rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.step-pill.is-active {
+  color: #FFFFFF;
+  background-color: var(--theme-accent, var(--color-primary));
+  border-color: var(--theme-accent, var(--color-primary));
+}
+
+.step-pill.is-active .step-num {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Tema warna kalem per slide */
+.theme-blue {
+  --theme-accent: var(--color-primary);
+  --theme-text: var(--color-primary);
+  --theme-soft: var(--color-primary-soft);
+  --theme-border: var(--color-primary-border);
+}
+
+.theme-amber {
+  --theme-accent: var(--color-amber);
+  --theme-text: var(--color-amber-text);
+  --theme-soft: var(--color-amber-soft);
+  --theme-border: var(--color-amber-border);
+}
+
+.theme-teal {
+  --theme-accent: var(--color-teal);
+  --theme-text: var(--color-teal-dark);
+  --theme-soft: var(--color-teal-soft);
+  --theme-border: var(--color-teal-border);
+}
+
+.theme-green {
+  --theme-accent: var(--color-green);
+  --theme-text: var(--color-green);
+  --theme-soft: var(--color-green-soft);
+  --theme-border: var(--color-green-border);
+}
+
+.theme-danger {
+  --theme-accent: var(--color-danger);
+  --theme-text: var(--color-danger-text);
+  --theme-soft: var(--color-danger-soft);
+  --theme-border: var(--color-danger-border);
+}
+
+.slide-stage {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.slide-card {
+  padding: 1.15rem;
+  background-color: var(--theme-soft);
+  border: 1px solid var(--theme-border);
+  border-left: 5px solid var(--theme-accent);
+  border-radius: var(--radius);
+  animation: slideEnter 0.28s ease;
+}
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.slide-icon-badge {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  background-color: var(--theme-accent);
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.slide-icon-badge svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.slide-kicker {
+  display: inline-block;
+  margin-bottom: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--theme-text);
+}
+
+.slide-card h3 {
+  color: var(--theme-text);
+  margin: 0;
+}
+
+/* Elemen chip sorotan (Slide 1) */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.info-chip {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--theme-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+}
+
+/* Elemen 2 kotak perbandingan (Slide 2) */
+.mini-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.mini-card {
+  padding: 0.85rem 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--theme-border);
+  border-top: 3px solid var(--theme-accent);
+  border-radius: 8px;
+}
+
+.mini-card h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: var(--theme-text);
+}
+
+.mini-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* Elemen kartu indikator tensi (Slide 3) */
+.meter-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+}
+
+.meter-item {
+  padding: 0.75rem;
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+}
+
+.meter-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--theme-text);
+}
+
+.meter-value {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Daftar poin rapi (checklist / peringatan) */
+.slide-list {
+  list-style: none;
+  margin: 0.5rem 0 0.85rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.slide-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--theme-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.slide-list li::before {
+  content: "\2022";
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background-color: var(--theme-accent);
+  border-radius: 50%;
+}
+
+.slide-list.is-checklist li::before {
+  content: "\2713";
+}
+
+.slide-list.is-alert li::before {
+  content: "!";
+}
+
+.slide-note {
+  margin: 0.75rem 0 0;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  background-color: rgba(255, 255, 255, 0.78);
+  border-left: 3px solid var(--theme-accent);
+  border-radius: 4px;
+}
+
+@keyframes slideEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1rem 1rem;
+}
+
+.slide-counter-center {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: #FFFFFF;
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-primary-soft);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.all-slides-view {
+  display: grid;
+  gap: 1rem;
+}
+
+.all-slides-view .slide-card {
+  box-shadow: var(--shadow-sm);
+  animation: none;
+}
+
+/* 7. Slot Video & Evaluasi */
+.video-slot {
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-muted);
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--color-teal-soft) 100%);
+  border: 2px dashed var(--color-teal-border);
+  border-radius: var(--radius-lg);
+}
+
+.video-slot p {
+  margin: 0;
+  max-width: 44ch;
+}
+
+.video-icon-wrap {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-teal);
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 0.25rem;
+}
+
+.play-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.info-box {
+  padding: 1.2rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-primary-border);
+  border-left: 5px solid var(--color-teal);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.info-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* 8. Footer */
+footer {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+footer p:last-child {
+  margin-bottom: 0;
+}
+
+/* 9. Tablet & desktop */
+@media (min-width: 768px) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 2rem;
+  }
+
+  .brand {
+    margin-bottom: 0;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    margin-top: 0;
+  }
+
+  main {
+    padding: 1.5rem 1.5rem 2.5rem;
+  }
+
+  .banner-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.35rem 2rem;
+  }
+
+  h1,
+  .banner-card h2 {
+    font-size: 1.7rem;
+  }
+
+  .banner-visual svg {
+    width: 92px;
+    height: 92px;
+  }
+
+  .slide-stepper {
+    padding: 0.9rem 1.5rem 0;
+  }
+
+  .slide-stage {
+    padding: 1rem 1.5rem;
+  }
+
+  .slide-card {
+    padding: 1.4rem 1.6rem;
+  }
+
+  .mini-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .slide-controls {
+    padding: 0 1.5rem 1.25rem;
+  }
+
+  .btn {
+    justify-self: start;
+    min-width: 170px;
+  }
+
+  #slide-next {
+    justify-self: end;
+  }
+}
+
+/* Layar HP sangat sempit */
+@media (max-width: 420px) {
+  .slide-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .slide-counter-center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+
+/* 10. Aksesibilitas gerak & cetak cadangan */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .banner-carousel,
+  #video,
+  #toggle-all-btn,
+  .slide-deck {
+    display: none !important;
+  }
+
+  .all-slides-view,
+  .all-slides-view[hidden] {
+    display: grid !important;
+    gap: 0.75rem;
+  }
+
+  .slide-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
