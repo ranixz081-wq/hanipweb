@@ -1,62 +1,176 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Sederhana</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f7f6;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            background-color: #ffffff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-        }
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        p {
-            font-size: 16px;
-            line-height: 1.6;
-            color: #555;
-        }
-        .btn {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 24px;
-            background-color: #3498db;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-            transition: background-color 0.3s;
-        }
-        .btn:hover {
-            background-color: #2980b9;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Edukasi Hipertensi | Media Penelitian</title>
+  <meta name="description" content="Media edukasi interaktif berbasis slide seputar pengenalan dan pengelolaan hipertensi bagi masyarakat umum.">
+  <meta name="author" content="Tim Penelitian">
+  <meta name="theme-color" content="#1B4965">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Edukasi Kesehatan — Hipertensi">
+  <meta property="og:description" content="Panduan edukasi ringan berbentuk slide interaktif untuk masyarakat umum dan pasien hipertensi.">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
+<body id="top">
+  <header class="site-header">
+    <a href="#top" class="brand">Edukasi Hipertensi</a>
 
-    <div class="container">
-        <h1>Halo, Selamat Datang!</h1>
-        <p>Ini adalah halaman website pertama saya. Semoga hari Anda menyenangkan dan penuh semangat!</p>
-        <a href="#" class="btn" onclick="alert('Tombol berhasil diklik!')">Klik Saya</a>
-    </div>
+    <nav aria-label="Navigasi utama">
+      <ul class="nav-list">
+        <li class="nav-dropdown" id="nav-dropdown">
+          <button
+            type="button"
+            class="nav-dropdown-btn"
+            id="materi-menu-btn"
+            aria-expanded="false"
+            aria-controls="materi-dropdown-menu"
+          >
+            Materi <span class="caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <ul id="materi-dropdown-menu" class="dropdown-menu" hidden>
+            <li>
+              <button type="button" class="dropdown-item" data-topic="hipertensi">
+                <span>Hipertensi</span>
+                <span class="tag tag-active">Aktif</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dropdown-item" disabled>
+                <span>Topik Lanjutan 1</span>
+                <span class="tag tag-soon">Tahap 2</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="dropdown-item" disabled>
+                <span>Topik Lanjutan 2</span>
+                <span class="tag tag-soon">Tahap 2</span>
+              </button>
+            </li>
+          </ul>
+        </li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#evaluasi">Evaluasi</a></li>
+      </ul>
+    </nav>
+  </header>
 
+  <main>
+    <!-- Banner 2 Slide versi ramping (identitas halaman tetap ada, materi langsung terlihat) -->
+    <section class="banner-carousel" role="region" aria-roledescription="carousel" aria-label="Banner informasi utama">
+      <div class="banner-viewport">
+        <div class="banner-track" id="banner-track">
+          <div class="banner-slide" data-slide-index="0">
+            <a href="#materi" class="banner-card banner-hipertensi" data-open-topic="hipertensi">
+              <div class="banner-text">
+                <span class="banner-badge">Penelitian Awal</span>
+                <h1>Kenali &amp; Kelola Hipertensi dengan Sederhana</h1>
+                <p>Poin penting tekanan darah tinggi dalam tampilan slide ringkas yang nyaman dibaca di HP maupun laptop.</p>
+                <span class="banner-cta">Mulai Baca Slide &darr;</span>
+              </div>
+              <div class="banner-visual" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+                  <path d="M18 62H36L46 38L58 84L70 50L78 62H102" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </a>
+          </div>
+
+          <div class="banner-slide" data-slide-index="1" aria-hidden="true">
+            <a href="#video" class="banner-card banner-video" tabindex="-1">
+              <div class="banner-text">
+                <span class="banner-badge">Media Audiovisual</span>
+                <h2>Tonton Video Edukasi Praktis</h2>
+                <p>Ringkasan visual singkat agar materi lebih mudah dipahami oleh masyarakat umum dan keluarga.</p>
+                <span class="banner-cta">Lihat Video &darr;</span>
+              </div>
+              <div class="banner-visual" aria-hidden="true">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+                  <polygon points="48,38 86,60 48,82" fill="#FFFFFF"/>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-controls">
+        <button type="button" class="banner-arrow" id="banner-prev" aria-label="Banner sebelumnya">&larr;</button>
+        <div class="banner-meta">
+          <div class="banner-dots">
+            <button type="button" class="banner-dot is-active" data-slide="0" aria-label="Tampilkan banner 1" aria-current="true"></button>
+            <button type="button" class="banner-dot" data-slide="1" aria-label="Tampilkan banner 2" aria-current="false"></button>
+          </div>
+          <span class="banner-counter" id="banner-counter" aria-live="polite">1 / 2</span>
+        </div>
+        <button type="button" class="banner-arrow" id="banner-next" aria-label="Banner berikutnya">&rarr;</button>
+      </div>
+    </section>
+
+    <!-- Materi Model Slide Presentasi yang Lebih Hidup -->
+    <section id="materi" aria-labelledby="materi-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="materi-heading">Materi Edukasi</h2>
+          <p class="topic-subtitle">Topik aktif: <strong id="active-topic-name">Hipertensi</strong></p>
+        </div>
+        <button type="button" id="toggle-all-btn" class="btn-link" aria-pressed="false">Lihat semua slide</button>
+      </div>
+
+      <div class="slide-deck" id="slide-deck">
+        <div class="slide-progress" aria-hidden="true">
+          <div class="slide-progress-fill" id="slide-progress-fill"></div>
+        </div>
+
+        <!-- Baris tombol loncat cepat antarslide -->
+        <div class="slide-stepper" id="slide-stepper" role="group" aria-label="Pilih slide materi"></div>
+
+        <div class="slide-stage" id="slide-stage" aria-live="polite"></div>
+
+        <div class="slide-controls" id="slide-controls">
+          <button type="button" class="btn btn-secondary" id="slide-prev">&larr; Sebelumnya</button>
+          <span class="slide-counter-center" id="slide-counter">1 / 5</span>
+          <button type="button" class="btn" id="slide-next">Selanjutnya &rarr;</button>
+        </div>
+      </div>
+
+      <div id="all-slides-view" class="all-slides-view" hidden></div>
+    </section>
+
+    <!-- Slot Video -->
+    <section id="video" aria-labelledby="video-heading">
+      <h2 id="video-heading">Video Edukasi</h2>
+      <div class="video-slot">
+        <div class="video-icon-wrap" aria-hidden="true">
+          <svg class="play-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3"/>
+            <polygon points="26,20 46,32 26,44" fill="currentColor"/>
+          </svg>
+        </div>
+        <p><strong>Slot Video YouTube (Tidak Publik / Unlisted)</strong></p>
+        <p class="muted">Tautan video dari tim peneliti akan disematkan di area ini agar ringan diputar di HP.</p>
+      </div>
+    </section>
+
+    <!-- Slot Evaluasi & Tindak Lanjut -->
+    <section id="evaluasi" aria-labelledby="evaluasi-heading">
+      <h2 id="evaluasi-heading">Evaluasi &amp; Tindak Lanjut</h2>
+      <div class="info-box">
+        <p>Tautan kuesioner penelitian (Google Forms).</p>
+        <p class="muted"><strong>Catatan pengembangan:</strong> Arsitektur menu <em>Materi</em> dan data slide bersifat modular, sehingga topik lanjutan dapat ditambahkan tanpa membongkar ulang tampilan website.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Tim Peneliti AKPH &mdash; Media Edukasi Hipertensi.</p>
+    <p>Informasi pada website ini bersifat edukatif dan tidak menggantikan pemeriksaan maupun saran tenaga medis.</p>
+  </footer>
 </body>
 </html>
